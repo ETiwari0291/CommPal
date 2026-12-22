@@ -149,21 +149,3 @@ backend\venv\Scripts\pytest.exe backend\tests -v
 ```
 
 ---
-
-## 🎬 3-Minute PayPal Hackathon Judge Walkthrough ("Week with Asha")
-
-1. **Setup Rules via Natural Language (Assistant Tab):**
-   - Click or type: *"I need milk daily, protein powder monthly, and reorder A4 paper when it runs out."*
-   - CommPal creates all 3 rules and displays structured confirmation cards.
-2. **Urgent Depletion Routing (Quick Commerce vs. Marketplace):**
-   - Say: *"We're out of A4 paper."*
-   - Stock drops to `0`, urgency becomes `URGENT` (`needed_by = +1h`), and the router filters out slow marketplaces (`MegaMart` 28h ETA) and selects `Quick10` (15m ETA) or `ZipBasket` (25m ETA), settling payment via PayPal Sandbox.
-3. **Time-Travel & Planned Purchasing (Navbar / Demo Studio):**
-   - Click **`+1d`** on the Virtual Clock in the Navbar.
-   - Daily milk auto-orders and delivers; monthly protein powder (`PLANNED` urgency) selects `MegaMart` ($34.99 vs. $44.99 on Quick10), saving $10.00.
-4. **Mandate Guardrail & Human-in-the-Loop Approval:**
-   - Say: *"Order WD-40."*
-   - Because WD-40 is untracked (`RULE_3_UNTRACKED_ITEM`), the deterministic Mandate Evaluator pauses execution (`NEEDS_APPROVAL`) and renders an **Approve / Reject** card in chat.
-5. **Emergency Kill Switch & Tamper-Evident Audit Verification:**
-   - Toggle **Kill Switch** in the Navbar $\rightarrow$ every subsequent purchase attempt is immediately blocked (`RULE_1_KILL_SWITCH`).
-   - Open the **Audit Ledger** tab and click **Verify Hash Chain** to cryptographically validate every event from genesis (`64x '0'`) to the latest transaction.
